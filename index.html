@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleRack — Curated Online Clothing Showcase</title>
+  <meta name="description" content="StyleRack is an editorial online clothing showcase featuring curated outerwear, knitwear, tailoring, and essentials with real-time shopping bag updates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="StyleRack Home">
+        <span class="brand-mark" aria-hidden="true">SR</span>
+        <span class="brand-text">
+          <span class="brand-name">StyleRack</span>
+          <span class="brand-sub">Atelier &amp; Apparel</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Collection Categories">
+        <button type="button" class="nav-link active" data-filter="all">All Pieces</button>
+        <button type="button" class="nav-link" data-filter="Outerwear">Outerwear</button>
+        <button type="button" class="nav-link" data-filter="Knitwear">Knitwear</button>
+        <button type="button" class="nav-link" data-filter="Essentials">Essentials</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="header-cart-btn" class="cart-pill" aria-controls="cart-panel" aria-expanded="false">
+          <svg class="icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7Z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+          <span class="cart-pill-label">Bag (<span id="header-cart-count">0</span>)</span>
+          <span class="cart-pill-divider" aria-hidden="true">·</span>
+          <span id="header-cart-total" class="cart-pill-total">$0.00</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Banner -->
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Autumn / Winter Capsule · Edition 04</p>
+        <h1 class="hero-title">Architectural Silhouettes, Crafted for Everyday Ease.</h1>
+        <p class="hero-subtitle">
+          Explore our 6-piece seasonal wardrobe across brushed wool outerwear, fine merino knitwear, and organic cotton essentials. Select your size and watch your bag total update in real time.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#collection" class="hero-btn-primary">Browse Collection</a>
+          <span class="hero-perk">Complimentary express shipping on orders over $250</span>
+        </div>
+      </div>
+
+      <div class="hero-metrics" aria-label="Collection highlights">
+        <div class="metric-card">
+          <span class="metric-value">06</span>
+          <span class="metric-label">Curated Pieces</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">03</span>
+          <span class="metric-label">Capsule Categories</span>
+        </div>
+        <div class="metric-card accent">
+          <span class="metric-value" id="hero-live-total">$0.00</span>
+          <span class="metric-label">Live Bag Total</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Storefront + Live Shopping Bag Workspace -->
+  <main id="collection" class="shop-workspace">
+    <section class="collection-section" aria-labelledby="collection-heading">
+      <div class="collection-toolbar">
+        <div class="toolbar-heading-group">
+          <h2 id="collection-heading" class="section-title">The Seasonal Rack</h2>
+          <p class="section-count"><span id="visible-count">6</span> garments displayed</p>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search garments or fabrics..."
+              aria-label="Search clothing collection"
+            />
+          </div>
+
+          <label class="sort-field">
+            <span class="sr-only">Sort garments</span>
+            <select id="sort-select" aria-label="Sort collection">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-pills" role="tablist" aria-label="Filter by category">
+        <button type="button" class="filter-pill active" data-filter="all">All (6)</button>
+        <button type="button" class="filter-pill" data-filter="Outerwear">Outerwear (2)</button>
+        <button type="button" class="filter-pill" data-filter="Knitwear">Knitwear (2)</button>
+        <button type="button" class="filter-pill" data-filter="Essentials">Essentials (2)</button>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="no-results" class="no-results" hidden>
+        <p>No garments match your current filter or search.</p>
+        <button type="button" id="reset-filters-btn" class="btn-secondary">Reset Filters</button>
+      </div>
+
+      <!-- Clothing Collection Grid using <figure> and <figcaption> -->
+      <div id="collection-grid" class="collection-grid">
+        <!-- Item 1 -->
+        <figure
+          class="garment-card"
+          data-id="SR-01"
+          data-name="Atelier Wool Trench Coat"
+          data-category="Outerwear"
+          data-price="210"
+          data-fabric="100% Virgin Wool · Lined"
+          data-image="assets/images/wool-trench.jpg"
+        >
+          <div class="garment-media">
+            <img
+              src="assets/images/wool-trench.jpg"
+              alt="Ivory Atelier Wool Trench Coat with double-breasted tailoring"
+              loading="lazy"
+            />
+            <span class="garment-badge">Signature</span>
+            <div class="garment-hover-overlay">
+              <span class="fabric-chip">100% Virgin Wool</span>
+              <button type="button" class="quick-view-btn" data-id="SR-01">Quick View</button>
+            </div>
+          </div>
+          <figcaption class="garment-caption">
+            <div class="caption-top">
+              <span class="garment-category">Outerwear</span>
+              <span class="garment-price">$210.00</span>
+            </div>
+            <h3 class="garment-title">Atelier Wool Trench Coat</h3>
+            <p class="garment-desc">Double-breasted relaxed drape in warm ivory virgin wool with horn buttons.</p>
+            <div class="caption-actions">
+              <div class="size-selector" role="group" aria-label="Select size for Atelier Wool Trench Coat">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+              </div>
+              <button type="button" class="add-to-cart-btn" data-id="SR-01">
+                <span>Add to Cart</span>
+                <span class="btn-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- Item 2 -->
+        <figure
+          class="garment-card"
+          data-id="SR-02"
+          data-name="Merino Ribbed Turtleneck"
+          data-category="Knitwear"
+          data-price="115"
+          data-fabric="Extra-Fine Merino Wool"
+          data-image="assets/images/merino-knit.jpg"
+        >
+          <div class="garment-media">
+            <img
+              src="assets/images/merino-knit.jpg"
+              alt="Charcoal Merino Ribbed Turtleneck sweater"
+              loading="lazy"
+            />
+            <span class="garment-badge">Bestseller</span>
+            <div class="garment-hover-overlay">
+              <span class="fabric-chip">Extra-Fine Merino</span>
+              <button type="button" class="quick-view-btn" data-id="SR-02">Quick View</button>
+            </div>
+          </div>
+          <figcaption class="garment-caption">
+            <div class="caption-top">
+              <span class="garment-category">Knitwear</span>
+              <span class="garment-price">$115.00</span>
+            </div>
+            <h3 class="garment-title">Merino Ribbed Turtleneck</h3>
+            <p class="garment-desc">Breathable mid-weight charcoal rib knit engineered for clean layering.</p>
+            <div class="caption-actions">
+              <div class="size-selector" role="group" aria-label="Select size for Merino Ribbed Turtleneck">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+              </div>
+              <button type="button" class="add-to-cart-btn" data-id="SR-02">
+                <span>Add to Cart</span>
+                <span class="btn-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- Item 3 -->
+        <figure
+          class="garment-card"
+          data-id="SR-03"
+          data-name="Brushed Cashmere Cardigan"
+          data-category="Knitwear"
+          data-price="160"
+          data-fabric="100% Grade-A Cashmere"
+          data-image="assets/images/cashmere-cardigan.jpg"
+        >
+          <div class="garment-media">
+            <img
+              src="assets/images/cashmere-cardigan.jpg"
+              alt="Oatmeal Brushed Cashmere Cardigan"
+              loading="lazy"
+            />
+            <span class="garment-badge">Atelier Pick</span>
+            <div class="garment-hover-overlay">
+              <span class="fabric-chip">Grade-A Cashmere</span>
+              <button type="button" class="quick-view-btn" data-id="SR-03">Quick View</button>
+            </div>
+          </div>
+          <figcaption class="garment-caption">
+            <div class="caption-top">
+              <span class="garment-category">Knitwear</span>
+              <span class="garment-price">$160.00</span>
+            </div>
+            <h3 class="garment-title">Brushed Cashmere Cardigan</h3>
+            <p class="garment-desc">Cloud-soft oatmeal knit with tortoiseshell buttons and relaxed dropped shoulders.</p>
+            <div class="caption-actions">
+              <div class="size-selector" role="group" aria-label="Select size for Brushed Cashmere Cardigan">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+              </div>
+              <button type="button" class="add-to-cart-btn" data-id="SR-03">
+                <span>Add to Cart</span>
+                <span class="btn-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- Item 4 -->
+        <figure
+          class="garment-card"
+          data-id="SR-04"
+          data-name="Heavyweight Boxy Overshirt"
+          data-category="Essentials"
+          data-price="95"
+          data-fabric="Organic Cotton Canvas"
+          data-image="assets/images/boxy-overshirt.jpg"
+        >
+          <div class="garment-media">
+            <img
+              src="assets/images/boxy-overshirt.jpg"
+              alt="Olive sage Heavyweight Boxy Overshirt"
+              loading="lazy"
+            />
+            <span class="garment-badge">Everyday</span>
+            <div class="garment-hover-overlay">
+              <span class="fabric-chip">Organic Cotton Canvas</span>
+              <button type="button" class="quick-view-btn" data-id="SR-04">Quick View</button>
+            </div>
+          </div>
+          <figcaption class="garment-caption">
+            <div class="caption-top">
+              <span class="garment-category">Essentials</span>
+              <span class="garment-price">$95.00</span>
+            </div>
+            <h3 class="garment-title">Heavyweight Boxy Overshirt</h3>
+            <p class="garment-desc">Utility chest pockets in muted olive sage twill, cut for effortless layering.</p>
+            <div class="caption-actions">
+              <div class="size-selector" role="group" aria-label="Select size for Heavyweight Boxy Overshirt">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+              </div>
+              <button type="button" class="add-to-cart-btn" data-id="SR-04">
+                <span>Add to Cart</span>
+                <span class="btn-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- Item 5 -->
+        <figure
+          class="garment-card"
+          data-id="SR-05"
+          data-name="Selvedge Denim Chore Jacket"
+          data-category="Outerwear"
+          data-price="155"
+          data-fabric="13oz Japanese Selvedge"
+          data-image="assets/images/denim-jacket.jpg"
+        >
+          <div class="garment-media">
+            <img
+              src="assets/images/denim-jacket.jpg"
+              alt="Indigo Selvedge Denim Chore Jacket"
+              loading="lazy"
+            />
+            <span class="garment-badge">Heritage</span>
+            <div class="garment-hover-overlay">
+              <span class="fabric-chip">13oz Selvedge Denim</span>
+              <button type="button" class="quick-view-btn" data-id="SR-05">Quick View</button>
+            </div>
+          </div>
+          <figcaption class="garment-caption">
+            <div class="caption-top">
+              <span class="garment-category">Outerwear</span>
+              <span class="garment-price">$155.00</span>
+            </div>
+            <h3 class="garment-title">Selvedge Denim Chore Jacket</h3>
+            <p class="garment-desc">Deep raw indigo workwear silhouette with contrast tobacco topstitching.</p>
+            <div class="caption-actions">
+              <div class="size-selector" role="group" aria-label="Select size for Selvedge Denim Chore Jacket">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+              </div>
+              <button type="button" class="add-to-cart-btn" data-id="SR-05">
+                <span>Add to Cart</span>
+                <span class="btn-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- Item 6 -->
+        <figure
+          class="garment-card"
+          data-id="SR-06"
+          data-name="Organic Poplin Relaxed Shirt"
+          data-category="Essentials"
+          data-price="88"
+          data-fabric="100% Organic Cotton Poplin"
+          data-image="assets/images/poplin-shirt.jpg"
+        >
+          <div class="garment-media">
+            <img
+              src="assets/images/poplin-shirt.jpg"
+              alt="Crisp white Organic Poplin Relaxed Shirt"
+              loading="lazy"
+            />
+            <span class="garment-badge">Core Piece</span>
+            <div class="garment-hover-overlay">
+              <span class="fabric-chip">Organic Cotton Poplin</span>
+              <button type="button" class="quick-view-btn" data-id="SR-06">Quick View</button>
+            </div>
+          </div>
+          <figcaption class="garment-caption">
+            <div class="caption-top">
+              <span class="garment-category">Essentials</span>
+              <span class="garment-price">$88.00</span>
+            </div>
+            <h3 class="garment-title">Organic Poplin Relaxed Shirt</h3>
+            <p class="garment-desc">Crisp matte-white button-down with mother-of-pearl buttons and curved hem.</p>
+            <div class="caption-actions">
+              <div class="size-selector" role="group" aria-label="Select size for Organic Poplin Relaxed Shirt">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+              </div>
+              <button type="button" class="add-to-cart-btn" data-id="SR-06">
+                <span>Add to Cart</span>
+                <span class="btn-plus" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sticky Real-Time Shopping Bag Panel -->
+    <aside id="cart-panel" class="cart-panel" aria-labelledby="cart-heading">
+      <div class="cart-panel-header">
+        <div>
+          <h2 id="cart-heading" class="cart-title">Your Bag</h2>
+          <p class="cart-subtitle"><span id="cart-count-badge">0 items</span> selected</p>
+        </div>
+        <div class="cart-header-actions">
+          <button type="button" id="clear-cart-btn" class="clear-cart-btn" disabled>Clear</button>
+          <button type="button" id="close-cart-btn" class="close-cart-btn" aria-label="Close bag panel">✕</button>
+        </div>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="shipping-tracker">
+        <p id="shipping-progress-text" class="shipping-text">Add $250.00 for complimentary express shipping</p>
+        <div class="shipping-bar-track" aria-hidden="true">
+          <div id="shipping-progress-fill" class="shipping-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="cart-empty" class="cart-empty">
+        <div class="cart-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 7h12l1 13H5L6 7Z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+        </div>
+        <p class="cart-empty-title">Your StyleRack bag is empty</p>
+        <p class="cart-empty-copy">Choose a size on any garment and click <strong>Add to Cart</strong> to calculate your real-time total.</p>
+      </div>
+
+      <!-- Dynamic Cart Items List (populated via JS array & DOM manipulation) -->
+      <ul id="cart-items" class="cart-items" aria-live="polite"></ul>
+
+      <!-- Real-Time Cost Summary -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Items in Bag</span>
+          <span id="summary-items-count" class="mono">0</span>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal" class="mono">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="summary-shipping" class="mono">$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row total-row">
+          <span>Total Cost</span>
+          <strong id="summary-total" class="mono total-amount">$0.00</strong>
+        </div>
+
+        <button type="button" id="checkout-btn" class="checkout-btn" disabled>
+          Checkout Look
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Backdrop for Cart Drawer -->
+  <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+
+  <!-- Quick View Modal -->
+  <div id="quick-view-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close quick view">✕</button>
+      <div class="modal-media">
+        <img id="modal-image" src="" alt="" />
+      </div>
+      <div class="modal-details">
+        <span id="modal-category" class="garment-category"></span>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-price" class="modal-price"></p>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="modal-meta">
+          <div class="meta-row">
+            <span class="meta-label">Composition</span>
+            <span id="modal-fabric" class="meta-val"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Care</span>
+            <span class="meta-val">Dry clean or gentle cold hand wash</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">SKU</span>
+            <span id="modal-sku" class="meta-val mono"></span>
+          </div>
+        </div>
+        <div class="modal-size-wrap">
+          <span class="meta-label">Select Size</span>
+          <div id="modal-size-selector" class="size-selector">
+            <button type="button" class="size-btn" data-size="S">S</button>
+            <button type="button" class="size-btn active" data-size="M">M</button>
+            <button type="button" class="size-btn" data-size="L">L</button>
+            <button type="button" class="size-btn" data-size="XL">XL</button>
+          </div>
+        </div>
+        <button type="button" id="modal-add-btn" class="checkout-btn">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Confirmation Modal -->
+  <div id="checkout-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" hidden>
+    <div class="checkout-card">
+      <div class="checkout-check" aria-hidden="true">✓</div>
+      <h3 id="checkout-modal-title" class="modal-title">StyleRack Order Confirmed</h3>
+      <p id="checkout-modal-summary" class="modal-desc"></p>
+      <div class="checkout-modal-actions">
+        <button type="button" id="checkout-done-btn" class="checkout-btn">Continue Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>StyleRack</strong> · Curated Online Clothing Showcase
+      </div>
+      <p class="footer-note">Built with semantic HTML5 (&lt;figure&gt; &amp; &lt;figcaption&gt;), CSS3 Grid &amp; Hover Transitions, and Vanilla JavaScript Arrays.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
